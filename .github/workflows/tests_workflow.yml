@@ -1,31 +1,41 @@
-# This is a basic workflow to help you get started with Actions
-
 name: CI
 
-# Controls when the workflow will run
 on: [push, pull_request]
-  # Triggers the workflow on push or pull request events but only for the "main" branch
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
-  # This workflow contains a single job called "build"
-  tests:
-    # The type of runner that the job will run on
+  tests_on_linux:
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: ISRPO/geometric_lib
 
-    # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v5
 
-      # Runs a single command using the runners shell
       - name: Run a circle test
         run: python3 -m unittest tests/test_circle.py
 
-      # Runs a set of commands using the runners shell
+      - name: Run a rectangle test
+        run: python3 -m unittest tests/test_rectangle.py
+
+      - name: Run a square test
+        run: python3 -m unittest tests/test_square.py
+
+      - name: Run a triangle test
+        run: python3 -m unittest tests/test_triangle.py
+
+  tests_on_windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: ISRPO/geometric_lib
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Run a circle test
+        run: python3 -m unittest tests/test_circle.py
+
       - name: Run a rectangle test
         run: python3 -m unittest tests/test_rectangle.py
 
