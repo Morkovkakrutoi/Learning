@@ -8,7 +8,7 @@ class RectangleTestCase(unittest.TestCase):
        
     def test_odd_multiple(self):
        res = area(5, 7)
-       self.assertEqual(res, 17)
+       self.assertEqual(res, 17.5)
 
     def test_wrong_parameteres(self):
        res = perimeter(-1, 67, 1)

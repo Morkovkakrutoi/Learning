@@ -8,9 +8,9 @@ class CircleTestCase(unittest.TestCase):
         self.assertEqual(res, math.pi * 100)
 
     def test_pi_value(self):
-        res = area(10)
-        self.assertEqual(res, 3.14 * 100)
+        res = area(3)
+        self.assertEqual(res, math.pi * 9)
 
-    def test_equality_square(self):
+    def test_perimeter(self):
         res = perimeter(3)
-        self.assertEqual(res, 3 * 4)
+        self.assertEqual(res, 2 * math.pi * 3)
