@@ -25,6 +25,7 @@ jobs:
         run: python3 -m unittest tests/test_triangle.py
 
   tests_on_windows:
+    needs: tests_on_linux
     runs-on: windows-latest
     defaults:
       run:
