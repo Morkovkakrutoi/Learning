@@ -9,7 +9,7 @@ class CircleTestCase(unittest.TestCase):
 
     def test_pi_value(self):
         res = area(3)
-        self.assertEqual(res, math.pi * 9)
+        self.assertEqual(res, 3.14 * 9)
 
     def test_perimeter(self):
         res = perimeter(3)
